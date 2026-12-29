@@ -59,7 +59,7 @@ version = "1"
 
 	[dockers.backup]
 		verbose = true
-		source = [ "$HOME/.env", "$HOME/compose.yaml", "$HOME/docker-configs", "$HOME/docker-scripts", "$HOME/dockhand" ]
+		source = [ "$HOME/.env", "$HOME/compose.yaml", "$HOME/docker-configs", "$HOME/docker-scripts", "$HOME/dockhand", "$HOME/outline" ]
 		schedule = "00:00"
 		schedule-permission = "user"
 {{- template "kuma-hooks.tmpl" (dict "host" "seber2" "profile" "dockers" "tokens" $kuma) }}

@@ -157,8 +157,8 @@ set $ws10 "10"
 
     
     # Open applications on specific workspaces
-    assign [class="discord"] $ws1
-    assign [class="vesktop"] $ws1
+    assign [app_id="^discord$"] $ws1
+    assign [app_id="^vesktop$"] $ws1
     assign [class="Desktop Heroes"] $ws2
     assign [instance="steamwebhelper"] $ws9
     assign [app_id="com.obsproject.Studio"] $ws8

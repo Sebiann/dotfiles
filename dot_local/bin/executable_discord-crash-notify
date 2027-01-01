@@ -1,0 +1,28 @@
+#!/bin/bash
+# The crashed window stays on screen, frozen, while the kernel dumps it, and the
+# journal only reports it once the dump ends (minutes), so poll the kernel flag.
+# shortcut: misses dumps shorter than 5s and hangs without a crash; poll faster if that happens
+declare -A seen
+last=-60
+while true; do
+    for pid in $(pgrep -x Discord); do
+        [[ ${seen[$pid]} ]] && continue
+        grep -qs '^CoreDumping:[[:space:]]*1' "/proc/$pid/status" || continue
+        seen[$pid]=1
+        if (( SECONDS - last < 60 )); then
+            notify-send -u critical -a Discord -i discord 'Discord crashed again' 'It crashed within a minute of restarting, so it was left alone.'
+            break
+        fi
+        notify-send -u critical -a Discord -i discord 'Discord crashed' 'Restarting it now.'
+        pkill -x Discord
+        sleep 3
+        pkill -KILL -x Discord
+        sleep 2
+        # The service can start before sway, so $SWAYSOCK may be unset: find the socket.
+        swaymsg -s "$(ls -t "$XDG_RUNTIME_DIR"/sway-ipc.*.sock | head -n1)" exec discord ||
+            notify-send -u critical -a Discord -i discord 'Discord did not restart' 'Start it yourself.'
+        last=$SECONDS
+        break
+    done
+    sleep 5
+done

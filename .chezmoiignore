@@ -10,6 +10,9 @@ README.md
 .config/swaync
 .config/waybar
 .config/flameshot
+.config/systemd/user/discord-crash-notify.service
+.config/systemd/user/default.target.wants/discord-crash-notify.service
+.local/bin/discord-crash-notify
 {{- end }}
 
 {{- if (and (ne .chezmoi.osRelease.id "debian") (ne .chezmoi.osRelease.id "ubuntu")) }}
